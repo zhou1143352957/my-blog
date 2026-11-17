@@ -5,6 +5,12 @@
 - class_name: 网页游戏
   description: 浏览器直接打开就能玩，不用下载安装
   equipment_list:
+    - name: 盐线行动
+      specification: 3D / FPS / 港口破袭 / 撤离
+      description: 单人第一人称港口破袭。雨夜里潜入盐线码头，切断三处上行中继，顶住飞鸥与猎犬的轮番围剿，再撤到码头尽头的撤离船。程序化生成的码头、湿地面反光、合成音效与全程中文界面，全部装在一个 HTML 文件里，浏览器打开即玩
+      image: /games/saltline/cover.jpg
+      link: /games/saltline/
+      link_text: 潜入港区
     - name: 涂地大乱斗
       specification: 3D / 4v4 / 涂地 / 射击
       description: 四人一队的涂地对战射击。三分钟里把地面涂满自己队的颜色就算赢，按住潜墨变成鱿鱼形态，在墨水里游得更快、补满墨罐、还能顺着涂过的墙往上爬。七种武器、三张地图、昼夜两种时段，角色动作、贴图与音效全部由代码程序化生成
