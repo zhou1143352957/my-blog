@@ -11,8 +11,8 @@
 
     if (window.__blogAnalyticsDestroy) window.__blogAnalyticsDestroy();
 
-    var ENDPOINT = 'https://REPLACE_WITH_WORKER_URL/collect';
-    var STATS_URL = 'https://REPLACE_WITH_WORKER_URL/stats';
+    var ENDPOINT = 'https://blog-analytics.zhou1143352957.workers.dev/collect';
+    var STATS_URL = 'https://blog-analytics.zhou1143352957.workers.dev/stats';
     var VID_KEY = 'blog.visitor_id';
     var lastPath = null;
     var statsTimer = null;

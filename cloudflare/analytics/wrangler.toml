@@ -7,7 +7,7 @@ compatibility_date = "2026-10-21"
 [[d1_databases]]
 binding = "DB"
 database_name = "blog-analytics"
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "2ced8785-9b8a-4fe8-9d3b-a3af50f10985"
 
 # 每天附加的模拟访问量区间（真实访问 + 这里的随机量合并展示）
 # 两项都设为 0 即可关闭模拟，只显示真实数据

@@ -12,19 +12,31 @@ const ALLOWED_ORIGIN = 'https://blog.zhoujie.de5.net';
 const TZ_OFFSET_MS = 8 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const CORS = {
-  'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+const CORS_BASE = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Max-Age': '86400',
 };
+
+// 线上域名，外加本地调试地址（hexo server 预览时也能看到真实数据）
+function isAllowedOrigin(origin) {
+  return origin === ALLOWED_ORIGIN
+    || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
+function corsFor(request) {
+  const origin = request.headers.get('Origin') || '';
+  return {
+    ...CORS_BASE,
+    'Access-Control-Allow-Origin': isAllowedOrigin(origin) ? origin : ALLOWED_ORIGIN,
+  };
+}
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      ...CORS,
       ...headers,
     },
   });
@@ -66,19 +78,20 @@ function intVar(value, fallback) {
 
 
 async function collect(request, env) {
+  const cors = corsFor(request);
   const origin = request.headers.get('Origin');
-  if (origin && origin !== ALLOWED_ORIGIN) return json({ ok: false }, 403);
+  if (origin && !isAllowedOrigin(origin)) return json({ ok: false }, 403, cors);
 
   let body;
   try {
     body = await request.json();
   } catch (error) {
-    return json({ ok: false, error: 'invalid json' }, 400);
+    return json({ ok: false, error: 'invalid json' }, 400, cors);
   }
 
   const path = String(body.path || '/').slice(0, 200);
   const vid = String(body.vid || '').slice(0, 64);
-  if (!vid) return json({ ok: false, error: 'missing vid' }, 400);
+  if (!vid) return json({ ok: false, error: 'missing vid' }, 400, cors);
 
   const ts = Date.now();
   await env.DB.prepare(
@@ -87,10 +100,10 @@ async function collect(request, env) {
     .bind(ts, dayKey(ts), path, vid, String(body.ref || '').slice(0, 300))
     .run();
 
-  return json({ ok: true });
+  return json({ ok: true }, 200, cors);
 }
 
-async function stats(env) {
+async function stats(env, cors) {
   const now = Date.now();
   const today = dayKey(now);
   const yesterday = dayKey(now - DAY_MS);
@@ -137,14 +150,15 @@ async function stats(env) {
     },
     200,
     // 统计不需要实时到秒，短缓存能大幅降低 D1 读取次数
-    { 'Cache-Control': 'public, max-age=60' }
+    { ...cors, 'Cache-Control': 'public, max-age=60' }
   );
 }
 
 export default {
   async fetch(request, env) {
+    const cors = corsFor(request);
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CORS });
+      return new Response(null, { status: 204, headers: cors });
     }
 
     const { pathname } = new URL(request.url);
@@ -154,11 +168,11 @@ export default {
         return await collect(request, env);
       }
       if (pathname === '/stats' && request.method === 'GET') {
-        return await stats(env);
+        return await stats(env, cors);
       }
-      return json({ ok: false, error: 'not found' }, 404);
+      return json({ ok: false, error: 'not found' }, 404, cors);
     } catch (error) {
-      return json({ ok: false, error: String(error && error.message || error) }, 500);
+      return json({ ok: false, error: String(error && error.message || error) }, 500, cors);
     }
   },
 };
