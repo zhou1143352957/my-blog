@@ -1,0 +1,198 @@
+<div class="craft-container inner-single">
+  <% if (page.type === 'about') { %>
+    <% var about = (site.data && site.data.about) ? site.data.about : {}; %>
+    <header class="page-hero-card about-hero">
+      <div class="about-avatar-row">
+        <% if (about.authorinfo && about.authorinfo.image) { %>
+        <img class="about-avatar" src="<%- about.authorinfo.image %>" alt="ZhouJie">
+        <% } %>
+        <div>
+          <p class="page-kicker"><%= (about.contentinfo && about.contentinfo.sup) || 'ABOUT ME' %></p>
+          <h1 class="page-heading"><%= (about.contentinfo && about.contentinfo.name) || 'ZhouJie' %></h1>
+          <p class="page-sub"><%= (about.contentinfo && about.contentinfo.title) || '热爱生活，不断前行' %></p>
+        </div>
+      </div>
+      <% if (about.authorinfo) { %>
+      <div class="about-tag-cloud">
+        <% (about.authorinfo.leftTags || []).concat(about.authorinfo.rightTags || []).forEach(function(t) { %>
+          <span class="tag-chip"><%= t %></span>
+        <% }) %>
+      </div>
+      <% } %>
+    </header>
+
+    <div class="about-grid">
+      <% if (about.skills && about.skills.tags) { %>
+      <section class="bento-card">
+        <h2 class="section-card-title">🛠️ <%= about.skills.title || '技能' %> · <%= about.skills.subtitle || '' %></h2>
+        <div class="skill-chips">
+          <% about.skills.tags.forEach(function(s) { %>
+            <span class="skill-chip">
+              <% if (s.img) { %><img src="<%- s.img %>" alt="" width="18" height="18"><% } %>
+              <span><%= s.title %></span>
+            </span>
+          <% }) %>
+        </div>
+      </section>
+      <% } %>
+
+      <% if (about.careers && about.careers.items) { %>
+      <section class="bento-card">
+        <h2 class="section-card-title">🧭 <%= about.careers.title || '生涯' %> · <%= about.careers.subtitle || '' %></h2>
+        <ul class="career-list">
+          <% about.careers.items.forEach(function(c) { %>
+            <li>
+              <span class="career-dot" style="background:<%= c.color || '#3b82f6' %>"></span>
+              <strong><%= c.major %></strong>
+              <span class="career-tag"><%= c.school %></span>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+      <% } %>
+
+      <% if (about.motto) { %>
+      <section class="bento-card">
+        <h2 class="section-card-title">✨ <%= about.motto.title || '座右铭' %></h2>
+        <p class="about-motto-big"><%= about.motto.prefix || '' %><%= about.motto.content || '' %></p>
+        <% if (about.personalities) { %>
+        <p class="about-mbti">MBTI：<strong><%= about.personalities.type %></strong> · <%= about.personalities.title %></p>
+        <% } %>
+      </section>
+      <% } %>
+
+      <section class="bento-card">
+        <h2 class="section-card-title">📊 站点实时访问统计</h2>
+        <div id="statistic" class="about-statistic-grid">
+          <div><span>状态</span><span>加载统计中...</span></div>
+        </div>
+      </section>
+    </div>
+
+  <% } else if (page.type === 'music') { %>
+    <header class="page-hero-card">
+      <p class="page-kicker">MUSIC ROOM · 网易云歌单</p>
+      <h1 class="page-heading">音乐馆</h1>
+      <p class="page-sub">写代码与探索世界时的循环歌单，点击任意曲目即刻播放</p>
+    </header>
+    <section class="bento-card music-page-card" id="full-music-page">
+      <div class="music-page-top">
+        <div class="music-page-art">
+          <img class="music-art-img theme-img-yarn" src="/assets/themes/yarn/img/music-art.webp" alt="毛线黑胶唱机">
+          <img class="music-art-img theme-img-clay" src="/assets/themes/clay/img/music-art.webp" alt="软陶磁带">
+        </div>
+        <div class="music-page-now">
+          <div class="music-page-title" id="mp-title">正在加载歌单...</div>
+          <div class="music-page-artist" id="mp-artist">NetEase Playlist #<%= theme.music.id %></div>
+          <div class="music-progress-wrap">
+            <div class="music-time-row"><span id="mp-cur">00:00</span><span id="mp-dur">00:00</span></div>
+            <input type="range" class="music-slider" id="mp-slider" min="0" max="100" value="0">
+          </div>
+          <div class="music-controls music-controls-left">
+            <button type="button" class="m-btn" id="mp-prev" aria-label="上一首">⏮</button>
+            <button type="button" class="m-btn m-btn-play" id="mp-play" aria-label="播放暂停">▶</button>
+            <button type="button" class="m-btn" id="mp-next" aria-label="下一首">⏭</button>
+          </div>
+        </div>
+      </div>
+      <div class="music-playlist-list" id="mp-playlist">
+        <div class="search-empty">正在获取歌单曲目...</div>
+      </div>
+      <audio id="mp-audio" preload="none"></audio>
+    </section>
+
+  <% } else if (page.type === 'links' || page.type === 'link') { %>
+    <% var linkGroups = (site.data && site.data.links && site.data.links.links) ? site.data.links.links : []; %>
+    <header class="page-hero-card">
+      <p class="page-kicker">FRIENDS · 友情链接</p>
+      <h1 class="page-heading">友情链接</h1>
+      <p class="page-sub">互联网上一起记录生活与热爱的小伙伴们</p>
+    </header>
+    <% linkGroups.forEach(function(group) { %>
+    <section class="bento-card links-group-card">
+      <h2 class="section-card-title"><%= group.class_name %></h2>
+      <p class="section-card-sub"><%= group.descr %></p>
+      <div class="links-grid">
+        <% (group.link_list || []).forEach(function(item) { %>
+        <a class="friend-card" href="<%- item.link %>" target="_blank" rel="noopener">
+          <img class="friend-avatar" src="<%- item.avatar %>" alt="<%= item.name %>" loading="lazy">
+          <div>
+            <div class="friend-name"><%= item.name %></div>
+            <div class="friend-desc"><%= item.descr %></div>
+          </div>
+        </a>
+        <% }) %>
+      </div>
+    </section>
+    <% }) %>
+    <% if (page.content && page.content.trim()) { %>
+    <section class="post-article-card markdown-body"><%- page.content %></section>
+    <% } %>
+
+  <% } else if (page.type === 'kit' || page.type === 'equipment') { %>
+    <% var kitGroups = (site.data && site.data.kit) ? site.data.kit : []; %>
+    <header class="page-hero-card">
+      <p class="page-kicker">KIT · 我的装备</p>
+      <h1 class="page-heading">生产力装备</h1>
+      <p class="page-sub">日常编码、折腾本地 AI 与创作的硬件伙伴</p>
+    </header>
+    <% kitGroups.forEach(function(group) { %>
+    <section class="bento-card kit-group-card">
+      <h2 class="section-card-title"><%= group.class_name %></h2>
+      <p class="section-card-sub"><%= group.description %></p>
+      <div class="kit-grid">
+        <% (group.equipment_list || []).forEach(function(item) { %>
+        <div class="kit-item">
+          <% if (item.image) { %><img class="kit-img" src="<%- item.image %>" alt="<%= item.name %>" loading="lazy"><% } %>
+          <div class="kit-body">
+            <h3><%= item.name %></h3>
+            <div class="kit-spec"><%= item.specification %></div>
+            <p><%= item.description %></p>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+    <% }) %>
+
+  <% } else if (page.type === 'categories') { %>
+    <header class="page-hero-card">
+      <p class="page-kicker">CATEGORIES · 文章分类</p>
+      <h1 class="page-heading">全部分类</h1>
+      <p class="page-sub">共 <%= site.categories.length %> 个分类</p>
+    </header>
+    <section class="bento-card taxonomy-cloud">
+      <% site.categories.forEach(function(cat) { %>
+        <a class="taxonomy-pill" href="<%- url_for(cat.path) %>">
+          <span><%= cat.name %></span>
+          <span class="tax-count"><%= cat.posts.length %></span>
+        </a>
+      <% }) %>
+    </section>
+
+  <% } else if (page.type === 'tags') { %>
+    <header class="page-hero-card">
+      <p class="page-kicker">TAGS · 文章标签</p>
+      <h1 class="page-heading">全部标签</h1>
+      <p class="page-sub">共 <%= site.tags.length %> 个标签</p>
+    </header>
+    <section class="bento-card taxonomy-cloud">
+      <% site.tags.forEach(function(tag) { %>
+        <a class="taxonomy-pill" href="<%- url_for(tag.path) %>">
+          <span># <%= tag.name %></span>
+          <span class="tax-count"><%= tag.posts.length %></span>
+        </a>
+      <% }) %>
+    </section>
+
+  <% } else { %>
+    <header class="page-hero-card">
+      <h1 class="page-heading"><%= page.title %></h1>
+    </header>
+    <article class="post-article-card markdown-body">
+      <%- page.content %>
+    </article>
+  <% } %>
+
+  <%- partial('_partial/twikoo') %>
+</div>

@@ -1,0 +1,82 @@
+<div class="craft-container inner-layout">
+  <article class="post-article-card">
+    <header class="post-header">
+      <div class="post-meta-bar">
+        <% if (page.categories && page.categories.length) { %>
+          <% page.categories.forEach(function(cat) { %>
+            <a class="meta-pill" href="<%- url_for(cat.path) %>"><%= cat.name %></a>
+          <% }) %>
+        <% } %>
+        <time class="meta-date" datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'YYYY 年 MM 月 DD 日') %></time>
+      </div>
+      <h1 class="post-title"><%= page.title %></h1>
+      <% if (page.tags && page.tags.length) { %>
+      <div class="post-tags">
+        <% page.tags.forEach(function(tag) { %>
+          <a class="tag-chip" href="<%- url_for(tag.path) %>"># <%= tag.name %></a>
+        <% }) %>
+      </div>
+      <% } %>
+      <% if (page.cover) { %>
+      <div class="post-cover-wrap">
+        <img class="post-cover" src="<%- page.cover %>" alt="<%= page.title %>" loading="eager">
+      </div>
+      <% } %>
+    </header>
+
+    <div class="post-body markdown-body">
+      <%- page.content %>
+    </div>
+
+    <% if (theme.reward && theme.reward.enable) { %>
+    <div class="post-reward-box">
+      <details class="reward-details">
+        <summary class="cta-btn cta-btn-primary reward-btn">☕ 请作者喝杯咖啡</summary>
+        <div class="reward-qr-grid">
+          <% if (theme.reward.wechat) { %>
+          <figure class="reward-qr-item">
+            <img src="<%- theme.reward.wechat %>" alt="微信赞赏" loading="lazy">
+            <figcaption>微信赞赏</figcaption>
+          </figure>
+          <% } %>
+          <% if (theme.reward.alipay) { %>
+          <figure class="reward-qr-item">
+            <img src="<%- theme.reward.alipay %>" alt="支付宝赞赏" loading="lazy">
+            <figcaption>支付宝赞赏</figcaption>
+          </figure>
+          <% } %>
+        </div>
+      </details>
+    </div>
+    <% } %>
+
+    <nav class="post-pager" aria-label="上下篇文章">
+      <% if (page.prev) { %>
+      <a class="pager-card pager-prev" href="<%- url_for(page.prev.path) %>">
+        <span class="pager-label">← 上一篇</span>
+        <span class="pager-title"><%= page.prev.title %></span>
+      </a>
+      <% } else { %><div></div><% } %>
+      <% if (page.next) { %>
+      <a class="pager-card pager-next" href="<%- url_for(page.next.path) %>">
+        <span class="pager-label">下一篇 →</span>
+        <span class="pager-title"><%= page.next.title %></span>
+      </a>
+      <% } %>
+    </nav>
+  </article>
+
+  <% var tocHtml = toc(page.content, { list_number: false, max_depth: 3 }); %>
+  <% if (tocHtml && tocHtml.trim().length > 0) { %>
+  <aside class="post-toc-aside" aria-label="文章目录">
+    <div class="toc-card">
+      <div class="toc-head">📑 文章目录</div>
+      <div class="toc-body"><%- tocHtml %></div>
+    </div>
+  </aside>
+  <% } %>
+</div>
+
+<div class="craft-container inner-comments-wrap">
+  <%- partial('_partial/twikoo') %>
+</div>

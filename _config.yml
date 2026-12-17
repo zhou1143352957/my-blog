@@ -101,7 +101,8 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: solitude
+theme: craft3d
+#theme: solitude
 #theme: anzhiyu
 
 # Deployment

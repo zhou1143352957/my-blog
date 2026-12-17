@@ -1,0 +1,18 @@
+<div class="craft-container inner-single">
+  <header class="page-hero-card">
+    <p class="page-kicker">TAG · 标签浏览</p>
+    <h1 class="page-heading"># <%= page.tag || '全部标签' %></h1>
+    <p class="page-sub">共有 <%= page.posts.length %> 篇相关文章</p>
+  </header>
+
+  <section class="archive-year-card">
+    <div class="archive-list">
+      <% page.posts.forEach(function(post) { %>
+      <a class="archive-item" href="<%- url_for(post.path) %>">
+        <time class="archive-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <span class="archive-title"><%= post.title %></span>
+      </a>
+      <% }) %>
+    </div>
+  </section>
+</div>

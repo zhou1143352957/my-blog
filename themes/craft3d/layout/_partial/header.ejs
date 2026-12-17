@@ -1,0 +1,83 @@
+<header class="craft-header" id="craft-header">
+  <div class="craft-container header-inner">
+    <a class="brand-link" href="<%- url_for('/') %>" aria-label="返回首页">
+      <span class="brand-avatar-wrap">
+        <img class="brand-avatar theme-img-yarn" src="/assets/themes/yarn/img/logo-mark.webp" alt="毛线球标志" width="40" height="40">
+        <img class="brand-avatar theme-img-clay" src="/assets/themes/clay/img/logo-mark.webp" alt="软陶头像标志" width="40" height="40">
+      </span>
+      <span class="brand-text"><%= theme.site.brand || config.title %></span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <% (theme.nav || []).forEach(function(item, idx) { %>
+        <% var isActive = (item.url === '/archives/' && (is_archive() || is_category() || is_tag() || is_post())) || (page.path && ('/' + page.path).indexOf(item.url) === 0 && item.url !== '/'); %>
+        <% if (idx > 0) { %><span class="nav-dot" aria-hidden="true">·</span><% } %>
+        <div class="nav-item <%= item.children ? 'has-dropdown' : '' %> <%= isActive ? 'is-active' : '' %>">
+          <a class="nav-link" href="<%- url_for(item.url) %>">
+            <span><%= item.label %></span>
+            <% if (item.children) { %>
+            <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <% } %>
+          </a>
+          <% if (item.children) { %>
+          <div class="nav-dropdown">
+            <% item.children.forEach(function(sub) { %>
+            <a class="dropdown-link" href="<%- url_for(sub.url) %>"><%= sub.label %></a>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+      <% }) %>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="search-trigger" id="open-search-btn" aria-label="站内搜索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="search-placeholder">搜索你感兴趣的内容...</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+
+      <div class="theme-switcher" role="group" aria-label="切换3D主题风格">
+        <button type="button" class="theme-pill-btn" data-set-theme="yarn" title="方案 E：针织毛线风（秋冬 10–3 月自动启用）">
+          <span class="pill-dot yarn-dot"></span>
+          <span class="pill-label">毛线</span>
+        </button>
+        <button type="button" class="theme-pill-btn" data-set-theme="clay" title="方案 F：软陶黏土风（春夏 4–9 月自动启用）">
+          <span class="pill-dot clay-dot"></span>
+          <span class="pill-label">软陶</span>
+        </button>
+        <button type="button" class="theme-pill-btn theme-auto-btn" data-set-theme="auto" title="按当前季节自动切换（秋冬毛线 / 春夏软陶）">自动</button>
+      </div>
+
+      <button type="button" class="scheme-toggle-btn" id="scheme-toggle-btn" title="切换深色 / 浅色模式" aria-label="切换深色或浅色模式">
+        <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="打开菜单" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <% (theme.nav || []).forEach(function(item) { %>
+        <a class="mobile-nav-link" href="<%- url_for(item.url) %>"><%= item.label %></a>
+        <% if (item.children) { %>
+          <div class="mobile-sub-links">
+            <% item.children.forEach(function(sub) { %>
+              <a class="mobile-sub-link" href="<%- url_for(sub.url) %>"><%= sub.label %></a>
+            <% }) %>
+          </div>
+        <% } %>
+      <% }) %>
+      <div class="mobile-theme-row">
+        <span>3D 风格：</span>
+        <button type="button" class="theme-pill-btn" data-set-theme="yarn">毛线风</button>
+        <button type="button" class="theme-pill-btn" data-set-theme="clay">软陶风</button>
+        <button type="button" class="theme-pill-btn" data-set-theme="auto">按日期自动</button>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,18 @@
+<div class="craft-container inner-single">
+  <header class="page-hero-card">
+    <p class="page-kicker">CATEGORY · 分类浏览</p>
+    <h1 class="page-heading"><%= page.category || '全部分类' %></h1>
+    <p class="page-sub">该分类下共有 <%= page.posts.length %> 篇文章</p>
+  </header>
+
+  <section class="archive-year-card">
+    <div class="archive-list">
+      <% page.posts.forEach(function(post) { %>
+      <a class="archive-item" href="<%- url_for(post.path) %>">
+        <time class="archive-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <span class="archive-title"><%= post.title %></span>
+      </a>
+      <% }) %>
+    </div>
+  </section>
+</div>

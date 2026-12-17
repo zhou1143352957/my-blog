@@ -1,0 +1,102 @@
+# Craft3D — ZHOU JIE 双 3D 主题配置文件
+# 支持「方案 E：针织毛线风 (yarn)」与「方案 F：软陶黏土风 (clay)」按日期自动切换
+
+site:
+  brand: ZHOU JIE
+  tagline: 热爱生活，不断前行
+  bio_yarn: 一个热爱游戏、AI 与创造的普通人。用代码和想象力，记录生活中那些闪闪发光的瞬间。
+  bio_clay: 一个热爱 AI、创意工具与独立游戏的开发者，记录学习、创造与探索数字世界的每一步。
+  footer_quote: Same Curiosity, A Kinder Tomorrow.
+  since: 2025
+
+# 主题日期切换调度规则
+# 默认：秋冬（10 月 ~ 次年 3 月）展示温暖针织毛线风 (yarn)，春夏（4 月 ~ 9 月）展示轻快软陶黏土风 (clay)
+schedule:
+  mode: season # season | yarn | clay
+  yarn_months: [10, 11, 12, 1, 2, 3]
+  clay_months: [4, 5, 6, 7, 8, 9]
+
+# 导航菜单
+nav:
+  - label: 文章
+    url: /archives/
+    children:
+      - label: 归档
+        url: /archives/
+      - label: 分类
+        url: /categories/
+      - label: 标签
+        url: /tags/
+  - label: 游戏
+    url: /games/
+  - label: 工具
+    url: /tools/
+  - label: 音乐
+    url: /music/
+  - label: 友链
+    url: /links/
+  - label: 关于
+    url: /about/
+    children:
+      - label: 关于我
+        url: /about/
+      - label: 我的装备
+        url: /kit/
+      - label: 留言板
+        url: /message/
+
+# 首页精选游戏（匹配 source/_data/games.yml）
+featured_games:
+  - key: inkwave
+    title: INKWAVE
+    cn_title: 涂地大乱斗
+    subtitle: 3D 4v4 涂地对战射击，潜墨冲刺与团队争夺。
+    tags: [3D, 4v4, 涂地, 网页即玩]
+    url: /games/inkwave/
+    btn_variant: blue
+  - key: saltline
+    title: SALTLINE
+    cn_title: 盐线行动
+    subtitle: 雨夜港口破袭 FPS，切断中继并成功撤离。
+    tags: [3D, FPS, 潜入, 网页即玩]
+    url: /games/saltline/
+    btn_variant: warm
+
+# 音乐歌单（Meting API）
+music:
+  enable: true
+  api: "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&auth=:auth&r=:r"
+  server: netease
+  type: playlist
+  id: "7202007377"
+  volume: 0.75
+
+# Twikoo 评论
+twikoo:
+  enable: true
+  envId: https://twikoo-cloudflare.zhou1143352957.workers.dev
+
+# 打赏二维码
+reward:
+  enable: true
+  wechat: https://img.zhoujie.de5.net/img/weixin.jpg
+  alipay: https://img.zhoujie.de5.net/img/zhifubao.jpg
+
+# 社交链接
+social:
+  - name: GitHub
+    url: https://github.com/zhou1143352957
+    icon: github
+  - name: Bilibili
+    url: https://space.bilibili.com/1329819902
+    icon: bilibili
+  - name: TikTok
+    url: https://www.tiktok.com/@seckill5?_r=1&_t=ZP-93Kf3U0z1dG
+    icon: tiktok
+  - name: Email
+    url: mailto:zhou1143352957@gmail.com
+    icon: mail
+
+# 站点扩展
+travellings_url: https://www.travellings.cn/go.html
+analytics_script: /js/analytics.js

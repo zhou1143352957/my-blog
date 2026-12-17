@@ -1,0 +1,47 @@
+<div class="craft-container inner-single">
+  <header class="page-hero-card">
+    <p class="page-kicker">ARCHIVE · 全部文章</p>
+    <h1 class="page-heading">文章归档</h1>
+    <p class="page-sub">共记录 <%= site.posts.length %> 篇思考与技术实践</p>
+    <div class="archive-tabs">
+      <a class="tab-pill is-active" href="<%- url_for('/archives/') %>">按时间</a>
+      <a class="tab-pill" href="<%- url_for('/categories/') %>">全部分类 (<%= site.categories.length %>)</a>
+      <a class="tab-pill" href="<%- url_for('/tags/') %>">全部标签 (<%= site.tags.length %>)</a>
+    </div>
+  </header>
+
+  <%
+    var grouped = {};
+    page.posts.forEach(function(post) {
+      var y = date(post.date, 'YYYY');
+      if (!grouped[y]) grouped[y] = [];
+      grouped[y].push(post);
+    });
+    var years = Object.keys(grouped).sort(function(a, b) { return b - a; });
+  %>
+
+  <div class="archive-groups">
+    <% years.forEach(function(y) { %>
+    <section class="archive-year-card">
+      <h2 class="archive-year-title"><%= y %> <span class="year-count"><%= grouped[y].length %> 篇</span></h2>
+      <div class="archive-list">
+        <% grouped[y].forEach(function(post) { %>
+        <a class="archive-item" href="<%- url_for(post.path) %>">
+          <time class="archive-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM-DD') %></time>
+          <span class="archive-title"><%= post.title %></span>
+          <% if (post.categories && post.categories.length) { %>
+          <span class="archive-cat"><%= post.categories.toArray()[0].name %></span>
+          <% } %>
+        </a>
+        <% }) %>
+      </div>
+    </section>
+    <% }) %>
+  </div>
+
+  <% if (page.total > 1) { %>
+  <nav class="pagination-bar">
+    <%- paginator({ prev_text: '← 上一页', next_text: '下一页 →' }) %>
+  </nav>
+  <% } %>
+</div>

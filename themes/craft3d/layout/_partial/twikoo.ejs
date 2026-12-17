@@ -1,0 +1,17 @@
+<% if (theme.twikoo && theme.twikoo.enable && page.comment !== false) { %>
+<section class="comment-card" id="comments">
+  <h3 class="comment-card-title">💬 评论与交流</h3>
+  <div id="tcomment"></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js" defer></script>
+<script>
+  window.addEventListener('load', function () {
+    if (window.twikoo && document.getElementById('tcomment')) {
+      twikoo.init({
+        envId: '<%= theme.twikoo.envId %>',
+        el: '#tcomment'
+      });
+    }
+  });
+</script>
+<% } %>

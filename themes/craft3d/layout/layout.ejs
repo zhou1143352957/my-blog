@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="yarn" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title ? (page.title + ' · ' + (theme.site.brand || config.title)) : ((theme.site.brand || config.title) + ' — ' + (theme.site.tagline || '热爱生活，不断前行')) %></title>
+  <meta name="description" content="<%= page.description || (page.excerpt ? strip_html(page.excerpt).slice(0, 160) : (theme.site.bio_yarn || config.description || 'ZHOU JIE 个人博客')) %>">
+  <link rel="icon" href="/assets/themes/yarn/img/logo-mark.webp" id="site-favicon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var SCHEDULE = <%- JSON.stringify(theme.schedule || { mode: 'season', yarn_months: [10,11,12,1,2,3], clay_months: [4,5,6,7,8,9] }) %>;
+      window.__CRAFT3D_SCHEDULE__ = SCHEDULE;
+
+      function getDateTheme(date) {
+        if (SCHEDULE.mode === 'yarn' || SCHEDULE.mode === 'clay') return SCHEDULE.mode;
+        var m = (date || new Date()).getMonth() + 1;
+        var yarnMonths = Array.isArray(SCHEDULE.yarn_months) ? SCHEDULE.yarn_months : [10, 11, 12, 1, 2, 3];
+        return yarnMonths.indexOf(m) !== -1 ? 'yarn' : 'clay';
+      }
+
+      var params = new URLSearchParams(location.search);
+      var urlTheme = params.get('theme');
+      var urlDark = params.get('dark') || params.get('scheme');
+      var savedTheme = null;
+      var savedScheme = null;
+      try {
+        savedTheme = localStorage.getItem('craft3d.theme_mode');
+        savedScheme = localStorage.getItem('craft3d.color_scheme');
+      } catch (e) {}
+
+      // 1. Resolve seasonal 3D craft theme (yarn | clay)
+      var mode = 'auto';
+      var resolved = getDateTheme(new Date());
+      if (urlTheme === 'yarn' || urlTheme === 'clay') {
+        mode = urlTheme;
+        resolved = urlTheme;
+      } else if (urlTheme === 'auto') {
+        mode = 'auto';
+        resolved = getDateTheme(new Date());
+      } else if (savedTheme === 'yarn' || savedTheme === 'clay') {
+        mode = savedTheme;
+        resolved = savedTheme;
+      }
+
+      // 2. Resolve light / dark color scheme
+      var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var scheme = sysDark ? 'dark' : 'light';
+      if (urlDark === '1' || urlDark === 'dark') {
+        scheme = 'dark';
+      } else if (urlDark === '0' || urlDark === 'light') {
+        scheme = 'light';
+      } else if (savedScheme === 'dark' || savedScheme === 'light') {
+        scheme = savedScheme;
+      }
+
+      var root = document.documentElement;
+      root.setAttribute('data-theme', resolved);
+      root.setAttribute('data-theme-mode', mode);
+      root.setAttribute('data-color-scheme', scheme);
+
+      var fav = document.getElementById('site-favicon');
+      if (fav) fav.href = '/assets/themes/' + resolved + '/img/logo-mark.webp';
+      window.__CRAFT3D_GET_DATE_THEME__ = getDateTheme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/craft3d.css?v=20261216v2">
+  <% if (is_home()) { %>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.min.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+  </script>
+  <% } %>
+</head>
+<body class="<%= is_home() ? 'is-home' : 'is-inner' %>">
+  <div class="site-shell">
+    <%- partial('_partial/header') %>
+    <main class="site-main">
+      <%- body %>
+    </main>
+    <%- partial('_partial/footer') %>
+  </div>
+
+  <%- partial('_partial/search-modal') %>
+
+  <script>
+    window.__CRAFT3D_CONFIG__ = {
+      music: <%- JSON.stringify(theme.music || {}) %>,
+      twikoo: <%- JSON.stringify(theme.twikoo || {}) %>
+    };
+  </script>
+  <script defer src="/js/craft3d-app.js?v=20261216v2"></script>
+  <% if (is_home()) { %>
+  <script type="module" src="/js/hero-3d-stage.js?v=20261217v3"></script>
+  <% } %>
+  <% if (theme.analytics_script) { %>
+  <script defer src="<%- theme.analytics_script %>"></script>
+  <% } %>
+</body>
+</html>
